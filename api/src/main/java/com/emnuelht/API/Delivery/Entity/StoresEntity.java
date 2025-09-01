@@ -19,7 +19,9 @@ public class StoresEntity {
     @JoinColumn(name = "user_id", referencedColumnName = "id", nullable = false)
     private UsersEntity user;
 
+    @Column(unique = true)
     private String name;
+
     private String description;
     private String message;
     private String urlLogo;

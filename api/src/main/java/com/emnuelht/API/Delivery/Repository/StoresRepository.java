@@ -9,5 +9,6 @@ import java.util.Optional;
 @Repository
 public interface StoresRepository extends JpaRepository<StoresEntity, String> {
     Optional<StoresEntity> findByUserId(String userId);
-    boolean existsByUserId(String userId);
+    Optional<StoresEntity> findByNameAndUserId(String name, String userId);
+    Optional<StoresEntity> findByName(String name);
 }

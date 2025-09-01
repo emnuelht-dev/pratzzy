@@ -1,6 +1,6 @@
 
 import { useQuery } from "@tanstack/react-query";
-import type { FormManage, FormProduct } from "../types/default";
+import type { FormManage, FormProduct, Store } from "../types/default";
 import api from "../lib/axios";
 
 export function useCategoriesQuery() {
@@ -14,7 +14,8 @@ export function useCategoriesQuery() {
                 return categories;
             }
             return [];
-        }
+        },
+        initialData: [],
     });
 }
 
@@ -28,7 +29,8 @@ export function useProductsQuery() {
                 return datas;
             }
             return [];
-        }
+        },
+        initialData: [],
     });
 }
 
@@ -52,6 +54,18 @@ export function useManageQuery() {
                 return data;
             }
             return {};
-        }
+        },
+        initialData: {},
+    });
+}
+
+export function useStoresQuery(name: string) {
+    return useQuery<Store>({
+        queryKey: ["store", name],
+        queryFn: async () => {
+            const response = await api.post("/pl/store", { name });
+            return response?.data?.data;
+        },
+        initialData: {},
     });
 }

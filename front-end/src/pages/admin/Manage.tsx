@@ -1,7 +1,7 @@
 import React from "react";
-import type { ErrorManage, FormManage } from "../types/default";
-import { useManageQuery } from "../hooks/useGetData";
-import { useSaveManageMutation } from "../hooks/useSave";
+import type { ErrorManage, FormManage } from "../../types/default";
+import { useManageQuery } from "../../hooks/useGetData";
+import { useSaveManageMutation } from "../../hooks/useSave";
 
 function Manage() {
     const [errorMessage, setErrorMessage] = React.useState<ErrorManage>({});

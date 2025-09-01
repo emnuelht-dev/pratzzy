@@ -1,9 +1,12 @@
 package com.emnuelht.API.Delivery.Models.Request;
 
+import com.emnuelht.API.Delivery.Annotation.UniqueNameStore;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+@UniqueNameStore
 public class DataManageShopRequest {
+
     @NotBlank(message = "Nome é obrigatório!")
     private String name;
 

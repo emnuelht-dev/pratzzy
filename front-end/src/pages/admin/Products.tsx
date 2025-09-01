@@ -1,8 +1,8 @@
 import React from "react";
-import type { ErrorProduct, FormProduct } from "../types/default";
-import { useCategoriesQuery, useProductsQuery } from "../hooks/useGetData";
-import { useSaveProductMutation } from "../hooks/useSave";
-import { useDeleteProductMutation } from "../hooks/useDelete";
+import type { ErrorProduct, FormProduct } from "../../types/default";
+import { useCategoriesQuery, useProductsQuery } from "../../hooks/useGetData";
+import { useSaveProductMutation } from "../../hooks/useSave";
+import { useDeleteProductMutation } from "../../hooks/useDelete";
 
 function Products() {
     const [errorMessage, setErrorMessage] = React.useState<ErrorProduct>({});

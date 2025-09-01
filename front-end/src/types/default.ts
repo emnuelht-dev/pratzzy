@@ -51,3 +51,15 @@ export type FormCategory = {
     createdAt?: string;
     updatedAt?: string;
 }
+
+export type Store = {
+    name?: string;
+    description?: string;
+    message?: string;
+    urlLogo?: string;
+    phone?: string;
+    address?: string;
+    hoursOperation?: string;
+    deliveryFee?: number;
+    layout?: string;
+}

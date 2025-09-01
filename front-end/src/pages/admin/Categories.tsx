@@ -1,8 +1,8 @@
 import React from "react";
-import type { FormCategory } from "../types/default";
-import { useCategoriesQuery } from "../hooks/useGetData";
-import { useDeleteCategoryMutation } from "../hooks/useDelete";
-import { useSaveCategoryMutation } from "../hooks/useSave";
+import type { FormCategory } from "../../types/default";
+import { useCategoriesQuery } from "../../hooks/useGetData";
+import { useDeleteCategoryMutation } from "../../hooks/useDelete";
+import { useSaveCategoryMutation } from "../../hooks/useSave";
 
 function Categories() {
     const [data, setData] = React.useState<FormCategory>({ categories: [] });

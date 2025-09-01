@@ -48,7 +48,8 @@ api.interceptors.response.use(
             } catch (refreshError) {
                 localStorage.removeItem("accessToken");
                 localStorage.removeItem("refreshToken");
-                window.location.href = "/admin/store/auth/login";
+                console.error(refreshError);
+                // window.location.href = "/admin/store/auth/login";
                 return Promise.reject(refreshError);
             }
         }
