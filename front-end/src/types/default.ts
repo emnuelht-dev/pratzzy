@@ -3,15 +3,15 @@ export type Json = {
 }
 
 export type FormManage = {
-    name: string;
-    description: string;
-    message: string;
-    urlLogo: string;
-    phone: string;
-    address: string;
-    hoursOperation: string;
-    deliveryFee: number;
-    layout: string;
+    name?: string;
+    description?: string;
+    message?: string;
+    urlLogo?: string;
+    phone?: string;
+    address?: string;
+    hoursOperation?: string;
+    deliveryFee?: number;
+    layout?: string;
 }
 
 export type ErrorManage = {
@@ -32,11 +32,11 @@ export type User = {
 
 export type FormProduct = {
     id?: string;
-    name: string;
-    description: string;
-    amount: number;
-    category: string;
-    urlOrder: string;
+    name?: string;
+    description?: string;
+    amount?: number;
+    category?: string;
+    urlOrder?: string;
     createdAt?: string;
     updatedAt?: string;
 }

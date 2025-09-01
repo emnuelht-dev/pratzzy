@@ -1,44 +1,28 @@
 import React from "react";
 import type { FormCategory } from "../types/default";
-import { SubmitFormCategories } from "../lib/forms";
-import api from "../lib/axios";
+import { useCategoriesQuery } from "../hooks/useGetData";
+import { useDeleteCategoryMutation } from "../hooks/useDelete";
+import { useSaveCategoryMutation } from "../hooks/useSave";
 
 function Categories() {
     const [data, setData] = React.useState<FormCategory>({ categories: [] });
     const [newCategory, setNewCategory] = React.useState<string>("");
     const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
+    const { data: categories } = useCategoriesQuery();
+    const { mutate: deleteCategory } = useDeleteCategoryMutation();
+    const { mutate: saveCategory } = useSaveCategoryMutation();
 
     React.useEffect(() => {
-        loadData();
-    }, []);
-
-    React.useEffect(() => {
-        console.log("Dados atualizados:", data);
-    }, [data.categories]);
-
-    async function loadData() {
-        try {
-            const response = await api.get("/api/store/categories");
-            if (response.data.success) {
-                const categories = JSON.parse(response.data.data.categories) || [];
-                setData({ categories });
-            }
-        } catch (error: any) {
-            if (!error.response.data.success) return;
-            console.error("Error ao carregar dados:", error);
+        if (categories) {
+            setData({ categories });
         }
-    }
+    }, [categories]);
 
     async function handleDeleteCategory(categoryToDelete: string) {
-        try {
-            const updatedCategories = data.categories.filter(category => category !== categoryToDelete);
-            setData({ categories: updatedCategories });
+        const updatedCategories = data.categories.filter(category => category !== categoryToDelete);
+        setData({ categories: updatedCategories });
 
-            await SubmitFormCategories({ categories: updatedCategories });
-        } catch (error: any) {
-            if (!error.response.data.success) return;
-            console.error("Error ao deletar categoria:", error);
-        }
+        deleteCategory(updatedCategories);
     }
 
     async function handleSubmit(event: React.FormEvent) {
@@ -55,7 +39,7 @@ function Categories() {
             setData(updatedData);
             setNewCategory("");
 
-            await SubmitFormCategories(updatedData);
+            saveCategory(updatedData);
         } catch (error: any) {
             if (!error.response.data.success) return;
             console.error(error);

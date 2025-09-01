@@ -1,53 +1,22 @@
 import React from "react";
 import type { ErrorManage, FormManage } from "../types/default";
-import { SubmitFormManage } from "../lib/forms";
-import api from "../lib/axios";
+import { useManageQuery } from "../hooks/useGetData";
+import { useSaveManageMutation } from "../hooks/useSave";
 
 function Manage() {
     const [errorMessage, setErrorMessage] = React.useState<ErrorManage>({});
-    const [data, setData] = React.useState<FormManage>({
-        name: '',
-        description: '',
-        message: '',
-        urlLogo: '',
-        phone: '',
-        address: '',
-        hoursOperation: '',
-        deliveryFee: 0,
-        layout: '',
-    });
+    const [dataForm, setDataForm] = React.useState<FormManage>({});
+    const { data: manageData, isLoading: isLoadingManage } = useManageQuery();
+    const { mutate: saveManage } = useSaveManageMutation();
 
     React.useEffect(() => {
-        loadData();
-    }, []);
-
-    async function loadData() {
-        try {
-            const response = await api.get("/api/store/manage");
-            if (response.data.success) {
-                setData({
-                    name: response.data.data.name,
-                    description: response.data.data.description,
-                    message: response.data.data.message,
-                    urlLogo: response.data.data.urlLogo,
-                    phone: response.data.data.phone,
-                    address: response.data.data.address,
-                    hoursOperation: response.data.data.hoursOperation,
-                    deliveryFee: response.data.data.deliveryFee,
-                    layout: response.data.data.layout,
-                });
-
-            }
-        } catch (error: any) {
-            if (!error.response.data.success) return;
-            console.error(error);
+        if (manageData) {
+            setDataForm(manageData);
         }
-
-        console.log(data);
-    }
+    }, [manageData]);
 
     function handleDataChange(updatedData: FormManage) {
-        setData(updatedData);
+        setDataForm(updatedData);
     }
 
     async function handleSubmit(event: React.FormEvent) {
@@ -57,7 +26,7 @@ function Manage() {
         try {
             const namesRequired: (keyof FormManage)[] = ["name", "description", "phone", "address", "hoursOperation", "deliveryFee"];
 
-            const missingFields = namesRequired.filter((field) => !data[field]);
+            const missingFields = namesRequired.filter((field) => !dataForm[field]);
 
             let isValid = true;
             if (missingFields.length > 0) {
@@ -69,7 +38,7 @@ function Manage() {
 
             if (!isValid) return;
 
-            await SubmitFormManage(data);
+            saveManage(dataForm);
         } catch (error: any) {
             console.error(error);
         }
@@ -78,28 +47,35 @@ function Manage() {
     return (
         <>
             <h1>Gerenciar Loja</h1>
-            <form onSubmit={handleSubmit}>
-                <p>Informações Básicas</p>
-                <input type="text" name="name" placeholder="Nome da Loja" value={data?.name || ''} onChange={(e) => handleDataChange({ ...data, name: e.target.value })} />
-                {errorMessage?.name && <span>{errorMessage.name}</span>}
-                <input type="text" name="description" placeholder="Descrição da Loja" value={data?.description || ''} onChange={(e) => handleDataChange({ ...data, description: e.target.value })} />
-                {errorMessage?.description && <span>{errorMessage.description}</span>}
-                <input type="text" name="message" placeholder="Mensagem de Boas-Vindas" value={data?.message || ''} onChange={(e) => handleDataChange({ ...data, message: e.target.value })} />
-                <p>Logo do Restaurante</p>
-                <input type="text" name="urlLogo" placeholder="Link do Logo" value={data?.urlLogo || ''} onChange={(e) => handleDataChange({ ...data, urlLogo: e.target.value })} />
-                <p>Contato e Horário</p>
-                <input type="text" name="phone" placeholder="Telefone" value={data?.phone || ''} onChange={(e) => handleDataChange({ ...data, phone: e.target.value })} />
-                {errorMessage?.phone && <span>{errorMessage.phone}</span>}
-                <input type="text" name="address" placeholder="Endereço" value={data?.address || ''} onChange={(e) => handleDataChange({ ...data, address: e.target.value })} />
-                {errorMessage?.address && <span>{errorMessage.address}</span>}
-                <input type="text" name="hoursOperation" placeholder="Horário de Funcionamento" value={data?.hoursOperation || ''} onChange={(e) => handleDataChange({ ...data, hoursOperation: e.target.value })} />
-                {errorMessage?.hoursOperation && <span>{errorMessage.hoursOperation}</span>}
-                <input type="number" name="deliveryFee" min={0} placeholder="Taxa de Entrega" value={data?.deliveryFee || 1} onChange={(e) => handleDataChange({ ...data, deliveryFee: Number(e.target.value) })} />
-                {errorMessage?.deliveryFee && <span>{errorMessage.deliveryFee}</span>}
-                <p>Layout</p>
-                <input type="text" name="layout" placeholder="Layout" value={data?.layout || ''} onChange={(e) => handleDataChange({ ...data, layout: e.target.value })} />
-                <button type="submit">Salvar</button>
-            </form>
+            {
+                isLoadingManage ? (
+                    <p>Loading...</p>
+                ) : (
+
+                    <form onSubmit={handleSubmit}>
+                        <p>Informações Básicas</p>
+                        <input type="text" name="name" placeholder="Nome da Loja" value={dataForm?.name || ''} onChange={(e) => handleDataChange({ ...dataForm, name: e.target.value })} />
+                        {errorMessage?.name && <span>{errorMessage.name}</span>}
+                        <input type="text" name="description" placeholder="Descrição da Loja" value={dataForm?.description || ''} onChange={(e) => handleDataChange({ ...dataForm, description: e.target.value })} />
+                        {errorMessage?.description && <span>{errorMessage.description}</span>}
+                        <input type="text" name="message" placeholder="Mensagem de Boas-Vindas" value={dataForm?.message || ''} onChange={(e) => handleDataChange({ ...dataForm, message: e.target.value })} />
+                        <p>Logo do Restaurante</p>
+                        <input type="text" name="urlLogo" placeholder="Link do Logo" value={dataForm?.urlLogo || ''} onChange={(e) => handleDataChange({ ...dataForm, urlLogo: e.target.value })} />
+                        <p>Contato e Horário</p>
+                        <input type="text" name="phone" placeholder="Telefone" value={dataForm?.phone || ''} onChange={(e) => handleDataChange({ ...dataForm, phone: e.target.value })} />
+                        {errorMessage?.phone && <span>{errorMessage.phone}</span>}
+                        <input type="text" name="address" placeholder="Endereço" value={dataForm?.address || ''} onChange={(e) => handleDataChange({ ...dataForm, address: e.target.value })} />
+                        {errorMessage?.address && <span>{errorMessage.address}</span>}
+                        <input type="text" name="hoursOperation" placeholder="Horário de Funcionamento" value={dataForm?.hoursOperation || ''} onChange={(e) => handleDataChange({ ...dataForm, hoursOperation: e.target.value })} />
+                        {errorMessage?.hoursOperation && <span>{errorMessage.hoursOperation}</span>}
+                        <input type="number" name="deliveryFee" min={0} placeholder="Taxa de Entrega" value={dataForm?.deliveryFee || 1} onChange={(e) => handleDataChange({ ...dataForm, deliveryFee: Number(e.target.value) })} />
+                        {errorMessage?.deliveryFee && <span>{errorMessage.deliveryFee}</span>}
+                        <p>Layout</p>
+                        <input type="text" name="layout" placeholder="Layout" value={dataForm?.layout || ''} onChange={(e) => handleDataChange({ ...dataForm, layout: e.target.value })} />
+                        <button type="submit">Salvar</button>
+                    </form>
+                )
+            }
         </>
     );
 }

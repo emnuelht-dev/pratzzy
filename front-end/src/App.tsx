@@ -3,9 +3,9 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import PrivateRoute from "./settings/private-route";
 import Manage from "./pages/Manage";
-import Menu from "./pages/Manu";
 import Products from "./pages/Products";
 import Categories from "./pages/Categories";
+import Menu from "./pages/Menu";
 
 function App() {
     return (
