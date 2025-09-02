@@ -1,6 +1,6 @@
 
 import { useQuery } from "@tanstack/react-query";
-import type { FormManage, FormProduct, Store } from "../types/default";
+import type { FormManage, FormProduct, Json, Store } from "../types/default";
 import api from "../lib/axios";
 
 export function useCategoriesQuery() {
@@ -65,6 +65,23 @@ export function useStoresQuery(name: string) {
         queryFn: async () => {
             const response = await api.post("/pl/store", { name });
             return response?.data?.data;
+        },
+        initialData: {},
+    });
+}
+
+export function useProductsClientQuery(id: string): Json {
+    return useQuery<{}>({
+        queryKey: ["products_client", id],
+        queryFn: async () => {
+            const response = await api.post(`/pl/store/products`, { id });
+            if (response.data.success) {
+                return {
+                    categories: response.data.categories.categories,
+                    menus: response.data.menus
+                }
+            }
+            return {};
         },
         initialData: {},
     });

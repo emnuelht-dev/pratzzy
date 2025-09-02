@@ -53,6 +53,7 @@ export type FormCategory = {
 }
 
 export type Store = {
+    id?: string;
     name?: string;
     description?: string;
     message?: string;

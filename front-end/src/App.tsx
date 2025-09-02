@@ -24,7 +24,7 @@ function App() {
                 </Route>
                 <Route path="*" element={<NotFound />} />
 
-                <Route path="/home/:id_store" element={<Home />} />
+                <Route path="/:id_store" element={<Home />} />
             </Routes>
         </BrowserRouter>
     );
