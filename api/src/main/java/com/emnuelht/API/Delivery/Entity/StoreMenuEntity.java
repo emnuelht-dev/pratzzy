@@ -25,6 +25,8 @@ public class StoreMenuEntity {
     private String category;
     private String urlOrder;
 
+    private Boolean deleted;
+
     @CreationTimestamp
     private LocalDateTime createdAt;
     @UpdateTimestamp
@@ -32,6 +34,7 @@ public class StoreMenuEntity {
 
     @PrePersist
     protected void onCreate() {
+        deleted = false;
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
     }
@@ -95,6 +98,14 @@ public class StoreMenuEntity {
 
     public void setUrlOrder(String urlOrder) {
         this.urlOrder = urlOrder;
+    }
+
+    public Boolean getDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(Boolean deleted) {
+        this.deleted = deleted;
     }
 
     public LocalDateTime getCreatedAt() {

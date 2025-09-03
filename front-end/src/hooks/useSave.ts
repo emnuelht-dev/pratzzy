@@ -1,7 +1,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { FormCategory, FormManage, FormProduct } from "../types/default";
-import { SubmitFormCategories, SubmitFormManage, SubmitFormProduct } from "../lib/request-put";
+import type { FormCategory, FormManage, FormProduct, Json } from "../types/default";
+import { AddToCart, SubmitFormCategories, SubmitFormManage, SubmitFormProduct } from "../lib/request-put";
 
 export function useSaveProductMutation() {
     const queryClient = useQueryClient();
@@ -53,6 +53,25 @@ export function useSaveCategoryMutation() {
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["categories"] });
+        },
+        onError: (error) => {
+            console.error(error);
+        }
+    });
+}
+
+export function useSaveProductToCartMutation() {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: async (item: { clientId: string; menuId: string; quantity: number, priceAtTime: number }) => {
+            const response: boolean = await AddToCart(item);
+            if (response) {
+                return response;
+            }
+            throw new Error("Failed to save product to the cart");
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["cart"] });
         },
         onError: (error) => {
             console.error(error);

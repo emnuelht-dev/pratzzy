@@ -3,6 +3,7 @@ package com.emnuelht.API.Delivery.Models.DTOs;
 import java.time.LocalDateTime;
 
 public class StoresDTO {
+    private String id;
     private String name;
     private String description;
     private String message;
@@ -27,6 +28,29 @@ public class StoresDTO {
         this.layout = layout;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
+    }
+
+    public StoresDTO(String id, String name, String description, String message, String urlLogo, String phone, String address, String hoursOperation, float deliveryFee, String layout, LocalDateTime createdAt, LocalDateTime updatedAt) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.message = message;
+        this.urlLogo = urlLogo;
+        this.phone = phone;
+        this.address = address;
+        this.hoursOperation = hoursOperation;
+        this.deliveryFee = deliveryFee;
+        this.layout = layout;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 
     public String getName() {

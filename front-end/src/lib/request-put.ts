@@ -37,3 +37,15 @@ export async function SubmitFormCategories(data: FormCategory): Promise<boolean>
         throw error;
     }
 }
+
+export async function AddToCart(item: { clientId: string; menuId: string; quantity: number, priceAtTime: number }): Promise<boolean> {
+    try {
+        console.log("Adicionando item ao carrinho:", item);
+        const response = await api.put("/pl/cart/add", item);
+        console.log("Respota da API:",response.data);
+        return response.data.success;
+    } catch (error) {
+        console.error("Error ao adicionar item ao carrinho:", error);
+        throw error;
+    }
+}

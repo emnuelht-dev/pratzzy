@@ -84,7 +84,7 @@ public class ApiController {
 
             return ResponseEntity.ok(new NormalResponse(true, "Ação realizada com sucesso!"));
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(new NormalResponse(false, e.getMessage()));
+            return ResponseEntity.ok(new NormalResponse(false, e.getMessage()));
         }
     }
 
@@ -112,7 +112,7 @@ public class ApiController {
                     storesEntity.getUpdatedAt()
             )));
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(new NormalResponse(false, e.getMessage()));
+            return ResponseEntity.ok(new NormalResponse(false, e.getMessage()));
         }
     }
 
@@ -139,7 +139,7 @@ public class ApiController {
             storeCategoriesRepository.save(categories);
             return ResponseEntity.ok(new NormalResponse(true, "Ação realizada com sucesso!"));
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(new NormalResponse(false, e.getMessage()));
+            return ResponseEntity.ok(new NormalResponse(false, e.getMessage()));
         }
     }
 
@@ -161,7 +161,7 @@ public class ApiController {
                     categories.getUpdatedAt()
             )));
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(new NormalResponse(false, e.getMessage()));
+            return ResponseEntity.ok(new NormalResponse(false, e.getMessage()));
         }
     }
 
@@ -195,7 +195,7 @@ public class ApiController {
 
             return ResponseEntity.ok(new StoreMenuResponse(true, "Ação realizada com sucesso!", method));
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(new StoreMenuResponse(false, e.getMessage(), null));
+            return ResponseEntity.ok(new NormalResponse(false, e.getMessage()));
         }
     }
 
@@ -213,10 +213,12 @@ public class ApiController {
                 return ResponseEntity.badRequest().body(errorsRequestService.messageErrors(result.getAllErrors()));
             }
 
-            storeMenuRepository.deleteById(request.getId());
+            StoreMenuEntity entity = storeMenuRepository.findById(request.getId()).get();
+            entity.setDeleted(true);
+            storeMenuRepository.save(entity);
             return ResponseEntity.ok(new NormalResponse(true, "Deletedo com sucesso!"));
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(new StoreMenuResponse(false, e.getMessage(), null));
+            return ResponseEntity.ok(new NormalResponse(false, e.getMessage()));
         }
     }
 
@@ -248,7 +250,7 @@ public class ApiController {
 
             return ResponseEntity.ok(new NormalListDataResponse(true, "Ação realizada com sucesso!", list));
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(new StoreMenuResponse(false, e.getMessage(), null));
+            return ResponseEntity.ok(new NormalResponse(false, e.getMessage()));
         }
     }
 
@@ -275,7 +277,7 @@ public class ApiController {
                     storeMenu.getUpdatedAt().toString()
             )));
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(new StoreMenuResponse(false, e.getMessage(), null));
+            return ResponseEntity.ok(new NormalResponse(false, e.getMessage()));
         }
     }
 }
