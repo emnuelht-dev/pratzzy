@@ -19,7 +19,7 @@ function Products() {
             }
         } catch (error: any) {
             if (!error.response.data.success) return;
-            console.error(error);
+            console.error("Error: ", error);
         }
     }
 
@@ -71,7 +71,7 @@ function Products() {
                                 {errorMessage?.name && <span>{errorMessage.name}</span>}
                                 <input type="text" name="description" placeholder="Descrição do Produto" value={data.description} onChange={(e) => setData({ ...data, description: e.target.value })} />
                                 {errorMessage?.description && <span>{errorMessage.description}</span>}
-                                <input type="number" name="amount" placeholder="Quantidade" value={data.amount} onChange={(e) => setData({ ...data, amount: Number(e.target.value) })} />
+                                <input type="number" name="amount" placeholder="Valor" value={data.amount} onChange={(e) => setData({ ...data, amount: Number(e.target.value) })} />
                                 {errorMessage?.amount && <span>{errorMessage.amount}</span>}
                                 <select name="category" id="category" value={data.category} onChange={(e) => setData({ ...data, category: e.target.value })}>
                                     <option value="">Selecione uma categoria</option>

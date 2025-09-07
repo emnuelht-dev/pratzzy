@@ -8,6 +8,8 @@ import Categories from "./pages/admin/Categories";
 import Menu from "./pages/admin/Menu";
 import Home from "./pages/client/Home";
 import NotFound from "./pages/NoutFound";
+import Cart from "./pages/client/Cart";
+import ClientLogin from "./pages/client/Auth/ClientLogin";
 
 function App() {
     return (
@@ -24,7 +26,9 @@ function App() {
                 </Route>
                 <Route path="*" element={<NotFound />} />
 
+                <Route path="/login" element={<ClientLogin />} />
                 <Route path="/:id_store" element={<Home />} />
+                <Route path="/cart" element={<Cart />} />
             </Routes>
         </BrowserRouter>
     );

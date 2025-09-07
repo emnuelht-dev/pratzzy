@@ -6,10 +6,11 @@ import { useSaveManageMutation } from "../../hooks/useSave";
 function Manage() {
     const [errorMessage, setErrorMessage] = React.useState<ErrorManage>({});
     const [dataForm, setDataForm] = React.useState<FormManage>({});
-    const { data: manageData, isLoading: isLoadingManage } = useManageQuery();
+    const { data: manageData, isLoading: isLoadingManage, error: manageError } = useManageQuery();
     const { mutate: saveManage } = useSaveManageMutation();
 
     React.useEffect(() => {
+        console.log("Error: ",manageError);
         if (manageData) {
             setDataForm(manageData);
         }
@@ -24,9 +25,9 @@ function Manage() {
         setErrorMessage({});
 
         try {
-            const namesRequired: (keyof FormManage)[] = ["name", "description", "phone", "address", "hoursOperation", "deliveryFee"];
+            const namesRequired: (keyof FormManage)[] = ["domain", "name", "description", "phone", "address", "hoursOperation", "deliveryFee"];
 
-            const missingFields = namesRequired.filter((field) => !dataForm[field]);
+            const missingFields = namesRequired.filter((field) => !dataForm[field] || dataForm[field] === '');
 
             let isValid = true;
             if (missingFields.length > 0) {
@@ -34,6 +35,12 @@ function Manage() {
                     setErrorMessage((prev) => ({ ...prev, [field]: "Campo obrigatório" }));
                 }
                 isValid = false;
+            } else {
+                const regexDomain = /^[a-z_-]+$/;
+                if (dataForm.domain && !regexDomain.test(dataForm.domain)) {
+                    setErrorMessage((prev) => ({ ...prev, domain: "Domínio inválido" }));
+                    isValid = false;
+                }
             }
 
             if (!isValid) return;
@@ -54,6 +61,8 @@ function Manage() {
 
                     <form onSubmit={handleSubmit}>
                         <p>Informações Básicas</p>
+                        <input type="text" name="domain" placeholder="Domain" value={dataForm?.domain || ''} onChange={(e) => handleDataChange({ ...dataForm, domain: e.target.value })} />
+                        {errorMessage?.domain && <span>{errorMessage.domain}</span>}
                         <input type="text" name="name" placeholder="Nome da Loja" value={dataForm?.name || ''} onChange={(e) => handleDataChange({ ...dataForm, name: e.target.value })} />
                         {errorMessage?.name && <span>{errorMessage.name}</span>}
                         <input type="text" name="description" placeholder="Descrição da Loja" value={dataForm?.description || ''} onChange={(e) => handleDataChange({ ...dataForm, description: e.target.value })} />

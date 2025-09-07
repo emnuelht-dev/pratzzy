@@ -3,6 +3,7 @@ export type Json = {
 }
 
 export type FormManage = {
+    domain?: string;
     name?: string;
     description?: string;
     message?: string;
@@ -64,3 +65,7 @@ export type Store = {
     deliveryFee?: number;
     layout?: string;
 }
+
+export type PrivateRouteProps = {
+    children: React.ReactNode;
+};

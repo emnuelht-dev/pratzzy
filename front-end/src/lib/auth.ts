@@ -1,9 +1,9 @@
-import type { LoginCredentials } from "../types/login";
-import api from "./axios";
+import api, { setUserType } from "./axios";
 
 export async function checkAuth(token: string | null): Promise<boolean> {
     if (!token) return Promise.resolve(false);
     try {
+        setUserType("user");
         const response = await api.post("/api/auth/check-auth", {}, {
             headers: {
                 Authorization: `Bearer ${token}`
@@ -15,10 +15,7 @@ export async function checkAuth(token: string | null): Promise<boolean> {
     }
 }
 
-export async function authLogin(
-    email: LoginCredentials['email'],
-    password: LoginCredentials['password']
-) {
+export async function authLogin(email: string, password: string): Promise<any> {
     try {
         const response = await api.post('/api/auth/login', { email, password });
         return response.data;
@@ -26,4 +23,18 @@ export async function authLogin(
         console.error("Login failed:", error);
         throw error;
     }
+}
+
+export async function authClient(email: string, password: string): Promise<any> {
+    try {
+        const response = await api.post('/api/auth/client/login', { email, password });
+        return response.data;
+    } catch (error) {
+        console.error("Login Client failed:", error);
+        throw error;
+    }
+}
+
+export function clientAuth(): boolean {
+    return !!localStorage.getItem("iAccessToken");
 }

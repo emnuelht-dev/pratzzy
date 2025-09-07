@@ -1,11 +1,7 @@
 import { Navigate } from "react-router-dom";
 import React from "react";
 import { checkAuth } from "../lib/auth";
-
-type PrivateRouteProps = {
-    children: React.ReactNode;
-};
-
+import type { PrivateRouteProps } from "../types/default";
 
 function PrivateRoute({ children }: PrivateRouteProps) {
     const token = localStorage.getItem('accessToken');

@@ -26,7 +26,6 @@ const Login = () => {
 
             localStorage.setItem('accessToken', response.accessToken);
             localStorage.setItem('refreshToken', response.refreshToken);
-            localStorage.setItem('user', JSON.stringify(response.user));
             navigate('/admin/store/dashboard');
         } catch (error) {
             console.error("Erro no login:", error);

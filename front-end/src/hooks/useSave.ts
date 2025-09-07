@@ -1,7 +1,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { FormCategory, FormManage, FormProduct, Json } from "../types/default";
-import { AddToCart, SubmitFormCategories, SubmitFormManage, SubmitFormProduct } from "../lib/request-put";
+import type { FormCategory, FormManage, FormProduct } from "../types/default";
+import { ActionToCart, SubmitFormCategories, SubmitFormManage, SubmitFormProduct } from "../lib/request-put";
 
 export function useSaveProductMutation() {
     const queryClient = useQueryClient();
@@ -63,8 +63,8 @@ export function useSaveCategoryMutation() {
 export function useSaveProductToCartMutation() {
     const queryClient = useQueryClient();
     return useMutation({
-        mutationFn: async (item: { clientId: string; menuId: string; quantity: number, priceAtTime: number }) => {
-            const response: boolean = await AddToCart(item);
+        mutationFn: async (item: { productId: string; quantity: number, priceAtTime: number }) => {
+            const response: boolean = await ActionToCart(item);
             if (response) {
                 return response;
             }

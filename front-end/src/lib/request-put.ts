@@ -16,7 +16,7 @@ export async function SubmitFormManage(data: FormManage): Promise<boolean> {
 export async function SubmitFormProduct(data: FormProduct): Promise<boolean> {
     try {
         console.log("Enviando dados do formulário:", data);
-        const response = await api.put("/api/store/menu/action", data);
+        const response = await api.put("/api/store/product/action", data);
         console.log("Respota da API:",response.data);
         return response.data.success;
     } catch (error) {
@@ -38,10 +38,10 @@ export async function SubmitFormCategories(data: FormCategory): Promise<boolean>
     }
 }
 
-export async function AddToCart(item: { clientId: string; menuId: string; quantity: number, priceAtTime: number }): Promise<boolean> {
+export async function ActionToCart(item: { productId: string; quantity: number, priceAtTime: number }): Promise<boolean> {
     try {
         console.log("Adicionando item ao carrinho:", item);
-        const response = await api.put("/pl/cart/add", item);
+        const response = await api.put("/api/client/cart/action", item);
         console.log("Respota da API:",response.data);
         return response.data.success;
     } catch (error) {

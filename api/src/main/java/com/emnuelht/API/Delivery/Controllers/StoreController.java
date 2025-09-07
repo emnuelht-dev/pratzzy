@@ -2,7 +2,7 @@ package com.emnuelht.API.Delivery.Controllers;
 
 import com.emnuelht.API.Delivery.Component.JwtUtil;
 import com.emnuelht.API.Delivery.Entity.StoreCategoriesEntity;
-import com.emnuelht.API.Delivery.Entity.StoreMenuEntity;
+import com.emnuelht.API.Delivery.Entity.StoreProductEntity;
 import com.emnuelht.API.Delivery.Entity.StoresEntity;
 import com.emnuelht.API.Delivery.Entity.UsersEntity;
 import com.emnuelht.API.Delivery.Models.DTOs.StoreCategoriesDTO;
@@ -15,7 +15,6 @@ import com.emnuelht.API.Delivery.Models.Response.StoreMenuResponse;
 import com.emnuelht.API.Delivery.Repository.*;
 import com.emnuelht.API.Delivery.Services.ErrorsRequestService;
 import com.emnuelht.API.Delivery.Services.OAuthService;
-import com.emnuelht.API.Delivery.Services.ModelsConstructService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -44,7 +43,7 @@ public class ApiController {
     @Autowired
     private StoreCategoriesRepository storeCategoriesRepository;
     @Autowired
-    private StoreMenuRepository storeMenuRepository;
+    private StoreProductRepository storeProductRepository;
     @Value("${aes.secret}")
     private String secretKey;
     @Autowired
@@ -182,14 +181,14 @@ public class ApiController {
                 return ResponseEntity.badRequest().body(errorsRequestService.messageErrors(result.getAllErrors()));
             }
 
-            StoreMenuEntity storeMenu = storeMenuRepository.findByIdAndUserId(request.getId(), idUser).orElse(new StoreMenuEntity());
+            StoreProductEntity storeMenu = storeProductRepository.findByIdAndUserId(request.getId(), idUser).orElse(new StoreProductEntity());
             storeMenu.setUser(user);
             storeMenu.setName(request.getName());
             storeMenu.setDescription(request.getDescription());
             storeMenu.setAmount(request.getAmount());
             storeMenu.setCategory(request.getCategory());
             storeMenu.setUrlOrder(request.getUrlOrder());
-            storeMenuRepository.save(storeMenu);
+            storeProductRepository.save(storeMenu);
 
             String method = storeMenu.getId() == null ? "insert" : "update";
 
@@ -213,9 +212,9 @@ public class ApiController {
                 return ResponseEntity.badRequest().body(errorsRequestService.messageErrors(result.getAllErrors()));
             }
 
-            StoreMenuEntity entity = storeMenuRepository.findById(request.getId()).get();
+            StoreProductEntity entity = storeProductRepository.findById(request.getId()).get();
             entity.setDeleted(true);
-            storeMenuRepository.save(entity);
+            storeProductRepository.save(entity);
             return ResponseEntity.ok(new NormalResponse(true, "Deletedo com sucesso!"));
         } catch (Exception e) {
             return ResponseEntity.ok(new NormalResponse(false, e.getMessage()));
@@ -231,11 +230,11 @@ public class ApiController {
 
             String idUser = jwtUtil.extractId(token);
 
-            List<Optional<StoreMenuEntity>> storeMenus = storeMenuRepository.findByUserId(idUser);
+            List<Optional<StoreProductEntity>> storeMenus = storeProductRepository.findByUserId(idUser);
             List<Object> list = new ArrayList<>();
 
-            for (Optional<StoreMenuEntity> optional : storeMenus) {
-                StoreMenuEntity storeMenu = optional.get();
+            for (Optional<StoreProductEntity> optional : storeMenus) {
+                StoreProductEntity storeMenu = optional.get();
                 list.add(new StoreMenuDTO(
                         storeMenu.getId(),
                         storeMenu.getName(),
@@ -265,7 +264,7 @@ public class ApiController {
 
             String idUser = jwtUtil.extractId(token);
 
-            StoreMenuEntity storeMenu = storeMenuRepository.findByIdAndUserId(request.getId(), idUser).orElseThrow(() -> new UsernameNotFoundException("Cardápio não encontrado!"));
+            StoreProductEntity storeMenu = storeProductRepository.findByIdAndUserId(request.getId(), idUser).orElseThrow(() -> new UsernameNotFoundException("Cardápio não encontrado!"));
 
             return ResponseEntity.ok(new NormalDataResponse(true, "Ação realizada com sucesso!", new StoreMenuDTO(
                     storeMenu.getName(),
