@@ -1,9 +1,17 @@
 import type { FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { authClient } from "../../../lib/auth";
+import React from "react";
 
 function ClientLogin() {
     const navigate = useNavigate();
+
+    React.useEffect(() => {
+        const token = localStorage.getItem('iAccessToken');
+        if (token) {
+            navigate(-1);
+        }
+    }, [navigate]);
 
     async function handleSubmit(event: FormEvent) {
         event.preventDefault();

@@ -7,7 +7,6 @@ function Form() {
 
     useEffect(() => {
         initMercadoPago("APP_USR-cdf87593-4727-4001-9e72-0eeaaeebd224", { locale: "pt-BR" });
-
     }, []);
 
     const juros = 0.2; // Card
@@ -82,13 +81,6 @@ function Form() {
                     initialization={initialization}
                     customization={customization}
                     onSubmit={handleSubmit}
-                    // customization={{
-                    //     visual: {
-                    //         style: {
-                    //             theme: "light",
-                    //         },
-                    //     }
-                    // }}
                 />
             </form>
         </>

@@ -10,6 +10,8 @@ import Home from "./pages/client/Home";
 import NotFound from "./pages/NoutFound";
 import Cart from "./pages/client/Cart";
 import ClientLogin from "./pages/client/Auth/ClientLogin";
+import PrivateRouteClient from "./settings/private-route-client";
+import Checkout from "./pages/client/Payment/Checkout";
 
 function App() {
     return (
@@ -28,7 +30,8 @@ function App() {
 
                 <Route path="/login" element={<ClientLogin />} />
                 <Route path="/:id_store" element={<Home />} />
-                <Route path="/cart" element={<Cart />} />
+                <Route path="/cart" element={<PrivateRouteClient children={<Cart />} />} />
+                <Route path="/checkout" element={<PrivateRouteClient children={<Checkout />} />} />
             </Routes>
         </BrowserRouter>
     );

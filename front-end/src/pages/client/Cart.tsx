@@ -1,8 +1,14 @@
 import React from "react";
 import { useClientCartQuery } from "../../hooks/useGetData";
+import { useSaveItemsTheCartMutation } from "../../hooks/useSave";
+import { useNavigate } from "react-router-dom";
 
 function Cart() {
     const { data: clientCartData, isLoading: isLoadingClientCart, error: clientCartError } = useClientCartQuery();
+
+    const updateOrDeleteProductInCartMutation = useSaveItemsTheCartMutation();
+
+    const navigate = useNavigate();
 
     React.useEffect(() => {
         if (clientCartError) {
@@ -11,6 +17,27 @@ function Cart() {
         console.log("Client Cart Data:", clientCartData);
     }, [clientCartData, clientCartError]);
 
+    function toReal(value: number) {
+        return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function handleQuantityChange(itemId: string, newQuantity: number) {
+        const item = clientCartData?.data.find((item: any) => item.id === itemId);
+        if (item) {
+            updateOrDeleteProductInCartMutation.mutate({ productId: itemId, quantity: newQuantity, priceAtTime: item.priceAtTime });
+        }
+    }
+
+    function handleCheckout() {
+        const amountToPay = clientCartData && clientCartData.data ? (
+            clientCartData.data.filter((f: any) => !f.paid).reduce((acc: number, item: any) => acc + (item.quantity * item.priceAtTime), 0)
+        ) : (0);
+
+        confirm("Valor total: " + toReal(amountToPay) + "\n\nDeseja prosseguir para o checkout?");
+
+        navigate("/checkout");
+    }
+
     return (
         <>
             <h1>Your Cart</h1>
@@ -18,9 +45,9 @@ function Cart() {
             {
                 clientCartData && clientCartData.data && clientCartData.data.length > 0 ? (
                     <ul>
-                        {clientCartData.data.map((item: any) => (
+                        {clientCartData.data.filter((f: any) => !f.paid).map((item: any) => (
                             <li key={item.id}>
-                                {item.name} - {item.quantity} x {(item.priceAtTime).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} = {(item.quantity * item.priceAtTime).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                                {item.name} - {item.quantity} <span onClick={() => handleQuantityChange(item.id, item.quantity - 1)}>-</span> <span onClick={() => handleQuantityChange(item.id, item.quantity + 1)}>+</span> =======&gt; {toReal(item.priceAtTime)} = {toReal(item.quantity * item.priceAtTime)}
                             </li>
                         ))}
                     </ul>
@@ -29,10 +56,11 @@ function Cart() {
                 )
             }
             <p>Total: {clientCartData && clientCartData.data ? (
-                clientCartData.data.reduce((acc: number, item: any) => acc + (item.quantity * item.priceAtTime), 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+                toReal(clientCartData.data.filter((f: any) => !f.paid).reduce((acc: number, item: any) => acc + (item.quantity * item.priceAtTime), 0))
             ) : (
-                (0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+                toReal(0)
             )}</p>
+            <button onClick={handleCheckout}>Proceed to Checkout</button>
         </>
     );
 }
